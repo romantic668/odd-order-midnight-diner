@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3b28967eb8881498888ab864c9e966, type: 3}
+  m_Name: Dish_comet_burger
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.DishDefinition
+  id: comet_burger
+  displayName: Comet Burger
+  blurb: A seared patty with a moon cheese tail.
+  steps:
+  - {fileID: 11400000, guid: 931781e7a9ff5a44b8244d6c778e814b, type: 2}
+  - {fileID: 11400000, guid: fa6a68b680209cd42b8a48b7c0e914da, type: 2}
+  - {fileID: 11400000, guid: d47fe966e8b7c044c83ce0f41399d909, type: 2}
+  - {fileID: 11400000, guid: 6a87531fd8b63974e8403bd00285dd7e, type: 2}
+  patienceSeconds: 42
+  baseTip: 11
+  basePoints: 130
+  accent: {r: 1, g: 0.41960785, b: 0.36862746, a: 1}
+  icon: {fileID: 21300000, guid: 3e3db98cf0d6faa4b9994ec5030dc80a, type: 3}
+  propKey: dish_burger
+  platePrefab: {fileID: 0}

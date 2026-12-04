@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c013bd29c514ee344aaac4a89ffd8dd0, type: 3}
+  m_Name: Shift_shift_2_midnight_rush
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.ShiftDefinition
+  id: shift_2_midnight_rush
+  displayName: Midnight Rush
+  tagline: Three at the counter
+  description: A busier counter and the Comet Burger joins the menu. Hints still
+    glow.
+  accent: {r: 1, g: 0.69803923, b: 0.24705882, a: 1}
+  productId: shift_midnight_rush
+  customerCount: 11
+  maxAtCounter: 3
+  firstArrivalDelay: 2
+  arrivalGap: {x: 2.5, y: 5}
+  patienceMultiplier: 1.15
+  showStationHints: 1
+  endPatienceFactor: 0.9
+  endArrivalGapFactor: 0.85
+  dishes:
+  - {fileID: 11400000, guid: 1cda77c556ec45049949cfd457e80b8a, type: 2}
+  - {fileID: 11400000, guid: ad7a46a9942dbae4cbe66dd7dcfa80b7, type: 2}
+  - {fileID: 11400000, guid: 505b33fe74d150840bc850c27e16bea2, type: 2}
+  customers:
+  - {fileID: 11400000, guid: ea2c7a0b09c865545bc6cd713f823443, type: 2}
+  - {fileID: 11400000, guid: 0ca484cab486d2c43a843ea506466c51, type: 2}
+  - {fileID: 11400000, guid: 68124cb9db9fb2248b2220dd9e998210, type: 2}
+  - {fileID: 11400000, guid: 0cbedfaf10e96c84195b7bc8c35eac09, type: 2}
+  - {fileID: 11400000, guid: a567c9423c334c446b6334a19172bc3b, type: 2}
+  events:
+  - {fileID: 11400000, guid: c431c0ffa0ad81840855366dd86a4bec, type: 2}
+  - {fileID: 11400000, guid: 6e07a5d9b33bd074db5a27d9d6a62a6c, type: 2}
+  - {fileID: 11400000, guid: 31f6856c5c388244e82d86a74ff3f526, type: 2}
+  - {fileID: 11400000, guid: eb1820f89fb78694d9c3965b0c60fdb0, type: 2}
+  - {fileID: 11400000, guid: b8ab2e72450647e48b14c2d0780ff9de, type: 2}
+  - {fileID: 11400000, guid: a4e17c0d93b25f68b0d1c2e7f9a34d58, type: 2}
+  maxEvents: 2
+  firstEventDelay: 25
+  eventGap: 22
+  startingReputation: 45
+  oneStarReputation: 40
+  twoStarReputation: 65
+  threeStarReputation: 85

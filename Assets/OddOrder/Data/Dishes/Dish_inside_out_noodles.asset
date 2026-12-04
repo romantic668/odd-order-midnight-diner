@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3b28967eb8881498888ab864c9e966, type: 3}
+  m_Name: Dish_inside_out_noodles
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.DishDefinition
+  id: inside_out_noodles
+  displayName: Inside-Out Noodles
+  blurb: 'Phantom style: crispy on the outside, broth poured on last.'
+  steps:
+  - {fileID: 11400000, guid: d2f6f979492866c48ad9dba81a6d0e57, type: 2}
+  - {fileID: 11400000, guid: 8301a7fd4f960c14e9c6bd749d3699d2, type: 2}
+  - {fileID: 11400000, guid: 4299b352b6fff7449bda7c1f835e0afd, type: 2}
+  - {fileID: 11400000, guid: 3ffeeb42517e04045a82d2cb2e2f12f8, type: 2}
+  patienceSeconds: 44
+  baseTip: 12
+  basePoints: 140
+  accent: {r: 0.7176471, g: 0.6117647, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 2d8eec1428e1b754f861c6cf893e73ef, type: 3}
+  propKey: dish_noodles
+  platePrefab: {fileID: 0}

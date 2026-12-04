@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324f31b90c23986498a7728cb03800bc, type: 3}
+  m_Name: Event_raccoon_raid
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.RaccoonRaidEvent
+  id: raccoon_raid
+  title: Raccoon raid!
+  bannerText: A raccoon is sitting on {station}. Tap it {taps} times to shoo it,
+    or wait it out. Orders that need {station} do not lose patience meanwhile.
+  duration: 10
+  accent: {r: 0.5568628, g: 0.5647059, b: 0.6509804, a: 1}
+  badge: RACCOON
+  tapsToShoo: 3
+  critterName: A raccoon
+  furColor: {r: 0.5568628, g: 0.5647059, b: 0.6509804, a: 1}

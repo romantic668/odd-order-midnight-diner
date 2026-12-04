@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c013bd29c514ee344aaac4a89ffd8dd0, type: 3}
+  m_Name: Shift_shift_3_full_moon
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.ShiftDefinition
+  id: shift_3_full_moon
+  displayName: Full Moon Frenzy
+  tagline: No hints, full menu
+  description: Every dish, every guest and up to three surprises. Read the ticket
+    - nothing glows.
+  accent: {r: 1, g: 0.41960785, b: 0.36862746, a: 1}
+  productId: shift_full_moon_frenzy
+  customerCount: 14
+  maxAtCounter: 3
+  firstArrivalDelay: 2
+  arrivalGap: {x: 2, y: 4}
+  patienceMultiplier: 1
+  showStationHints: 0
+  endPatienceFactor: 0.85
+  endArrivalGapFactor: 0.8
+  dishes:
+  - {fileID: 11400000, guid: 1cda77c556ec45049949cfd457e80b8a, type: 2}
+  - {fileID: 11400000, guid: ad7a46a9942dbae4cbe66dd7dcfa80b7, type: 2}
+  - {fileID: 11400000, guid: 505b33fe74d150840bc850c27e16bea2, type: 2}
+  - {fileID: 11400000, guid: 61dddba8ee7603c4abd75efb409798f5, type: 2}
+  customers:
+  - {fileID: 11400000, guid: ea2c7a0b09c865545bc6cd713f823443, type: 2}
+  - {fileID: 11400000, guid: 0ca484cab486d2c43a843ea506466c51, type: 2}
+  - {fileID: 11400000, guid: 68124cb9db9fb2248b2220dd9e998210, type: 2}
+  - {fileID: 11400000, guid: 0cbedfaf10e96c84195b7bc8c35eac09, type: 2}
+  - {fileID: 11400000, guid: a567c9423c334c446b6334a19172bc3b, type: 2}
+  events:
+  - {fileID: 11400000, guid: c431c0ffa0ad81840855366dd86a4bec, type: 2}
+  - {fileID: 11400000, guid: 6e07a5d9b33bd074db5a27d9d6a62a6c, type: 2}
+  - {fileID: 11400000, guid: 31f6856c5c388244e82d86a74ff3f526, type: 2}
+  - {fileID: 11400000, guid: eb1820f89fb78694d9c3965b0c60fdb0, type: 2}
+  - {fileID: 11400000, guid: b8ab2e72450647e48b14c2d0780ff9de, type: 2}
+  - {fileID: 11400000, guid: a4e17c0d93b25f68b0d1c2e7f9a34d58, type: 2}
+  maxEvents: 3
+  firstEventDelay: 22
+  eventGap: 20
+  startingReputation: 35
+  oneStarReputation: 45
+  twoStarReputation: 70
+  threeStarReputation: 90

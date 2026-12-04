@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eded55ec804931b478cfc93e7633b0b6, type: 3}
+  m_Name: Customer_lady_quill
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.CustomerDefinition
+  id: lady_quill
+  displayName: Lady Quill
+  title: Food critic
+  traitNote: Zero mistakes doubles her tip. Any mistake halves it.
+  patienceMultiplier: 1
+  tipMultiplier: 1
+  perfectTipMultiplier: 2
+  mistakeTipMultiplier: 0.5
+  wantsPhotoPlate: 0
+  photoTipBonus: 0.5
+  favoriteDish: {fileID: 0}
+  favoriteWeight: 3
+  look: 2
+  reaction: 2
+  primaryColor: {r: 0.2901961, g: 0.24705882, b: 0.47058824, a: 1}
+  secondaryColor: {r: 0.7882353, g: 0.7607843, b: 0.8392157, a: 1}
+  accentColor: {r: 1, g: 0.41960785, b: 0.36862746, a: 1}
+  voicePitch: 0.8
+  portrait: {fileID: 21300000, guid: df0365d1ed26f1f45aa62e38648f4aa2, type: 3}
+  modelPrefab: {fileID: 0}
+  greetLines:
+  - I shall be taking notes.
+  - Impress me, chef.
+  - My pencil is sharpened.
+  waitingLines:
+  - Noting the wait...
+  - Hmm. Hmm hmm.
+  perfectLines:
+  - Flawless. Write that down.
+  - Exquisite!
+  - A rare perfect score.
+  happyLines:
+  - Quite respectable.
+  - A solid effort.
+  mehLines:
+  - I noticed that slip.
+  - Bold. Not good, but bold.
+  leaveLines:
+  - One star for the lamp.
+  - My review will be brief.

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af3b28967eb8881498888ab864c9e966, type: 3}
+  m_Name: Dish_bandit_fries
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.DishDefinition
+  id: bandit_fries
+  displayName: Bandit Fries
+  blurb: Crispy fries under a blanket of moon cheese. Guard them.
+  steps:
+  - {fileID: 11400000, guid: 824ca3dbdbb528841b930aec7f23946f, type: 2}
+  - {fileID: 11400000, guid: 4299b352b6fff7449bda7c1f835e0afd, type: 2}
+  - {fileID: 11400000, guid: 6a87531fd8b63974e8403bd00285dd7e, type: 2}
+  patienceSeconds: 36
+  baseTip: 8
+  basePoints: 100
+  accent: {r: 1, g: 0.69803923, b: 0.24705882, a: 1}
+  icon: {fileID: 21300000, guid: b2bdad79fa7671c46b48b514dad3ee89, type: 3}
+  propKey: dish_fries
+  platePrefab: {fileID: 0}

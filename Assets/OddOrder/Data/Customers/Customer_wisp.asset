@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eded55ec804931b478cfc93e7633b0b6, type: 3}
+  m_Name: Customer_wisp
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.CustomerDefinition
+  id: wisp
+  displayName: Wisp
+  title: Friendly ghost
+  traitNote: 'Has all eternity: very patient. Loves Inside-Out Noodles.'
+  patienceMultiplier: 1.6
+  tipMultiplier: 0.9
+  perfectTipMultiplier: 1
+  mistakeTipMultiplier: 1
+  wantsPhotoPlate: 0
+  photoTipBonus: 0.5
+  favoriteDish: {fileID: 11400000, guid: 61dddba8ee7603c4abd75efb409798f5, type: 2}
+  favoriteWeight: 3.5
+  look: 4
+  reaction: 4
+  primaryColor: {r: 0.91764706, g: 0.9647059, b: 1, a: 1}
+  secondaryColor: {r: 0.7176471, g: 0.83137256, b: 0.9490196, a: 1}
+  accentColor: {r: 0.18039216, g: 0.76862746, b: 0.7137255, a: 1}
+  voicePitch: 0.95
+  portrait: {fileID: 21300000, guid: e58e4f0d5cab6884aa9522733ddd58bc, type: 3}
+  modelPrefab: {fileID: 0}
+  greetLines:
+  - Boo! Sorry. Habit.
+  - Table for one... ish.
+  - I've been dying to eat here.
+  waitingLines:
+  - No rush. I have forever.
+  - Oooooo... take your time.
+  perfectLines:
+  - Spook-tacular!
+  - I could haunt this place!
+  - Boo-tiful plate.
+  happyLines:
+  - Lovely. It goes right through me.
+  - Warm and cosy.
+  mehLines:
+  - A bit lifeless. Like me.
+  - I've tasted scarier.
+  leaveLines:
+  - I'll just fade away then.
+  - Even ghosts get hungry.

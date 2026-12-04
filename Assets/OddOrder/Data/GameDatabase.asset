@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed54ac54fed568746b6c0d0e26ee79f4, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.GameDatabase
+  stations:
+  - {fileID: 11400000, guid: 3ffeeb42517e04045a82d2cb2e2f12f8, type: 2}
+  - {fileID: 11400000, guid: d2f6f979492866c48ad9dba81a6d0e57, type: 2}
+  - {fileID: 11400000, guid: 824ca3dbdbb528841b930aec7f23946f, type: 2}
+  - {fileID: 11400000, guid: 931781e7a9ff5a44b8244d6c778e814b, type: 2}
+  - {fileID: 11400000, guid: d47fe966e8b7c044c83ce0f41399d909, type: 2}
+  - {fileID: 11400000, guid: 6a87531fd8b63974e8403bd00285dd7e, type: 2}
+  - {fileID: 11400000, guid: 8301a7fd4f960c14e9c6bd749d3699d2, type: 2}
+  - {fileID: 11400000, guid: 4299b352b6fff7449bda7c1f835e0afd, type: 2}
+  - {fileID: 11400000, guid: fa6a68b680209cd42b8a48b7c0e914da, type: 2}
+  - {fileID: 11400000, guid: 76e973304d04bfd4cb1a57324575f7a9, type: 2}
+  dishes:
+  - {fileID: 11400000, guid: 1cda77c556ec45049949cfd457e80b8a, type: 2}
+  - {fileID: 11400000, guid: ad7a46a9942dbae4cbe66dd7dcfa80b7, type: 2}
+  - {fileID: 11400000, guid: 505b33fe74d150840bc850c27e16bea2, type: 2}
+  - {fileID: 11400000, guid: 61dddba8ee7603c4abd75efb409798f5, type: 2}
+  customers:
+  - {fileID: 11400000, guid: ea2c7a0b09c865545bc6cd713f823443, type: 2}
+  - {fileID: 11400000, guid: 68124cb9db9fb2248b2220dd9e998210, type: 2}
+  - {fileID: 11400000, guid: 0cbedfaf10e96c84195b7bc8c35eac09, type: 2}
+  - {fileID: 11400000, guid: a567c9423c334c446b6334a19172bc3b, type: 2}
+  - {fileID: 11400000, guid: 0ca484cab486d2c43a843ea506466c51, type: 2}
+  events:
+  - {fileID: 11400000, guid: c431c0ffa0ad81840855366dd86a4bec, type: 2}
+  - {fileID: 11400000, guid: 6e07a5d9b33bd074db5a27d9d6a62a6c, type: 2}
+  - {fileID: 11400000, guid: 31f6856c5c388244e82d86a74ff3f526, type: 2}
+  - {fileID: 11400000, guid: eb1820f89fb78694d9c3965b0c60fdb0, type: 2}
+  - {fileID: 11400000, guid: b8ab2e72450647e48b14c2d0780ff9de, type: 2}
+  - {fileID: 11400000, guid: a4e17c0d93b25f68b0d1c2e7f9a34d58, type: 2}
+  shifts:
+  - {fileID: 11400000, guid: 7197d7f9cf876374ab35d4ab1acd3c90, type: 2}
+  - {fileID: 11400000, guid: 93662c0a964e03443a09bdf6b9dd84fc, type: 2}
+  - {fileID: 11400000, guid: dbc002f982db4514bbe37e31b74b24c1, type: 2}
+  scoring:
+    speedyPatienceRatio: 0.45
+    slowestTipFactor: 0.5
+    accuracyTipFactors:
+    - 1
+    - 0.75
+    - 0.5
+    - 0.3
+    pointsPerTipCoin: 10
+    perfectBonusPoints: 50
+    speedyBonusPoints: 25
+    reputationPerfect: 7
+    reputationGood: 4
+    reputationSloppy: 2
+    reputationWalkout: -12
+  art:
+    toonBase: {fileID: 2100000, guid: 6266d00c97623c14b9d0640a6af5cf40, type: 2}
+    toonTransparent: {fileID: 2100000, guid: 6049e0b31aa34084bb3be335a8c7084e, type: 2}
+    glow: {fileID: 2100000, guid: 93314c5d9306b124ba7fdde1d30d7301, type: 2}
+    glowBlend: {fileID: 2100000, guid: 98f015db719479d4ab26827b6d45cd25, type: 2}
+    glowAdditive: {fileID: 2100000, guid: 88da7f917e99f92439c25c8aecaf49be, type: 2}
+  audio:
+    music: {fileID: 0}
+    sfx: []

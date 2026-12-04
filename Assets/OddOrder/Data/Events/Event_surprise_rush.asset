@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d3a9c71e2b84f06a1c7b8e49d20f635, type: 3}
+  m_Name: Event_surprise_rush
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.RushHourEvent
+  id: surprise_rush
+  title: Surprise rush!
+  bannerText: 'A tour bus just parked! Guests arrive faster for a while, but they
+    wait {patience}% longer and every order tips +{bonus}%.'
+  duration: 20
+  accent: {r: 1, g: 0.41960785, b: 0.36862746, a: 1}
+  badge: RUSH
+  arrivalSpeed: 1.9
+  patienceFactor: 1.25
+  tipBonus: 0.25
+  minGuestsLeft: 3

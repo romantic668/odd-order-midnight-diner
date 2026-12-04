@@ -1,0 +1,74 @@
+# Cloud build for the iPhone version, so you do not need to own a Mac (Codemagic, https://codemagic.io).
+#
+# STATUS: written from Codemagic's documented Unity + iOS workflow, NOT run yet. Expect to adjust it on the first build.
+# No secrets are in this file. Everything private lives in Codemagic (Team settings > Integrations / Environment variables):
+#   * App Store Connect API key  -> Integrations > "App Store Connect"; put its name in `integrations` below
+#   * group "unity"              -> UNITY_SERIAL, UNITY_USERNAME, UNITY_PASSWORD  (a Unity Pro/Plus seat; see README, iOS section)
+#   * group "apple"              -> APPLE_TEAM_ID  (your 10-character Apple team ID)
+# See Store/AppStore/README.md for the full step-by-step.
+
+workflows:
+  ios-testflight:
+    name: Odd Order iOS to TestFlight
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: odd-order-asc-key      # <- the name you give the API key in Codemagic
+
+    environment:
+      groups:
+        - unity
+        - apple
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.oddordergames.midnightdiner
+      vars:
+        UNITY_IOS: true
+        XCODE_SCHEME: Unity-iPhone
+        IOS_EXPORT_PATH: Builds/iOS
+        BUNDLE_ID: com.oddordergames.midnightdiner
+        # The project uses Unity 6000.2.6f2. Check which Unity versions the Codemagic image offers; if it is
+        # different, change it here (and in ProjectSettings/ProjectVersion.txt only on purpose, after testing).
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Activate Unity license
+        script: |
+          $UNITY_BIN -batchmode -quit -logFile -serial ${UNITY_SERIAL?} -username ${UNITY_USERNAME?} -password ${UNITY_PASSWORD?}
+
+      - name: Export the Xcode project from Unity
+        script: |
+          # Codemagic provides BUILD_NUMBER (it counts up on every build); CiBuild.cs writes it into the Xcode project.
+          $UNITY_BIN -batchmode -quit -logFile -projectPath . -buildTarget iOS \
+            -executeMethod OddOrder.EditorTools.CiBuild.BuildIos
+
+      - name: Install CocoaPods dependencies
+        script: |
+          cd "$IOS_EXPORT_PATH"
+          pod install
+
+      - name: Apply the signing profile
+        script: |
+          xcode-project use-profiles --project "$IOS_EXPORT_PATH/Unity-iPhone.xcodeproj"
+
+      - name: Build the signed .ipa
+        script: |
+          xcode-project build-ipa \
+            --workspace "$IOS_EXPORT_PATH/Unity-iPhone.xcworkspace" \
+            --scheme "$XCODE_SCHEME"
+
+      - name: Return the Unity license
+        script: |
+          $UNITY_BIN -batchmode -quit -returnlicense -logFile
+        ignore_failure: true
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true   # TestFlight only. Submitting for App Review stays a manual click in App Store Connect.

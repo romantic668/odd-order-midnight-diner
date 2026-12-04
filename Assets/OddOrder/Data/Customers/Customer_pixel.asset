@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eded55ec804931b478cfc93e7633b0b6, type: 3}
+  m_Name: Customer_pixel
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.CustomerDefinition
+  id: pixel
+  displayName: Pixel
+  title: Food influencer
+  traitNote: 'Optional: add Garnish to the finished plate for +50% tip.'
+  patienceMultiplier: 0.95
+  tipMultiplier: 1
+  perfectTipMultiplier: 1
+  mistakeTipMultiplier: 1
+  wantsPhotoPlate: 1
+  photoTipBonus: 0.5
+  favoriteDish: {fileID: 0}
+  favoriteWeight: 3
+  look: 3
+  reaction: 3
+  primaryColor: {r: 1, g: 0.41960785, b: 0.36862746, a: 1}
+  secondaryColor: {r: 0.4862745, g: 0.36078432, b: 1, a: 1}
+  accentColor: {r: 0.18039216, g: 0.76862746, b: 0.7137255, a: 1}
+  voicePitch: 1.15
+  portrait: {fileID: 21300000, guid: e49a6bfd6b95d894b8b934778af93e48, type: 3}
+  modelPrefab: {fileID: 0}
+  greetLines:
+  - Make it photogenic!
+  - Hi chat, we're at a diner!
+  - Lighting here is a vibe.
+  waitingLines:
+  - Chat is getting hungry.
+  - Posting a countdown...
+  perfectLines:
+  - This is SO going viral!
+  - Obsessed. Posting now!
+  - Ten out of ten plate.
+  happyLines:
+  - Cute! Chat approves.
+  - Solid snack content.
+  mehLines:
+  - I'll... add a filter.
+  - We'll call it rustic.
+  leaveLines:
+  - Unfollowing this diner.
+  - Chat, we're leaving.

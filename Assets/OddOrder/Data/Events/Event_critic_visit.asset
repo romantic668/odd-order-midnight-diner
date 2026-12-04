@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d17de9ba17567f49ae035d2c5ce41fe, type: 3}
+  m_Name: Event_critic_visit
+  m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.CriticVisitEvent
+  id: critic_visit
+  title: Surprise critic!
+  bannerText: A rival critic is watching from the corner. Every order served with
+    zero mistakes earns +{bonus}% tip. Nothing is lost otherwise.
+  duration: 30
+  accent: {r: 0.09019608, g: 0.5019608, b: 0.4862745, a: 1}
+  badge: CRITIC
+  accurateTipBonus: 0.5
+  criticCharacter: {fileID: 11400000, guid: 0cbedfaf10e96c84195b7bc8c35eac09, type: 2}
