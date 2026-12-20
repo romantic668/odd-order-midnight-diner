@@ -66,7 +66,7 @@ workflows:
           ED="/Applications/Unity/Hub/Editor/$UNITY_VERSION"
           # Hub puts the module next to Unity.app, but this editor only scans Unity.app/Contents/PlaybackEngines
           if [ ! -e "$ED/Unity.app/Contents/PlaybackEngines/iOSSupport" ]; then
-            ln -s "$ED/PlaybackEngines/iOSSupport" "$ED/Unity.app/Contents/PlaybackEngines/iOSSupport"
+            mv "$ED/PlaybackEngines/iOSSupport" "$ED/Unity.app/Contents/PlaybackEngines/iOSSupport"
           fi
           ls -la "$ED/Unity.app/Contents/PlaybackEngines"
           test -f "$ED/Unity.app/Contents/PlaybackEngines/iOSSupport/UnityEditor.iOS.Extensions.dll"
