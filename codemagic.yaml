@@ -50,13 +50,13 @@ workflows:
             sudo mkdir -p "/Library/Application Support/Unity"
             printf '%s' "$UNITY_LICENSE" | sudo tee "/Library/Application Support/Unity/Unity_lic.ulf" > /dev/null
             # Prove the licence is accepted before the long build starts
-            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -nographics -logFile - -createProject /tmp/licence-check
+            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -createProject /tmp/licence-check
           fi
 
       - name: Export the Xcode project from Unity
         script: |
           # Codemagic provides BUILD_NUMBER (it counts up on every build); CiBuild.cs writes it into the Xcode project.
-          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -nographics -logFile - -projectPath . -buildTarget iOS \
+          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -projectPath . -buildTarget iOS \
             -executeMethod OddOrder.EditorTools.CiBuild.BuildIos
 
       - name: Install CocoaPods dependencies
