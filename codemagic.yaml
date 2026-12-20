@@ -28,6 +28,7 @@ workflows:
         bundle_identifier: com.oddordergames.midnightdiner
       vars:
         UNITY_IOS: true
+        APPLE_TEAM_ID: 3B3KA8UX46   # Apple Developer team ID (not secret; it is inside every app you ship)
         XCODE_SCHEME: Unity-iPhone
         IOS_EXPORT_PATH: Builds/iOS
         BUNDLE_ID: com.oddordergames.midnightdiner
