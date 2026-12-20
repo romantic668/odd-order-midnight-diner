@@ -19,7 +19,9 @@ workflows:
       app_store_connect: odd-order-asc-key      # <- the name you give the API key in Codemagic
 
     environment:
-      unity: 6000.2.6f2   # must match ProjectSettings/ProjectVersion.txt; sets $UNITY_HOME
+      # Codemagic only pre-installs some Unity versions (with iOS support). This one is used just to activate the licence;
+      # the project's real version (ProjectSettings/ProjectVersion.txt) is installed with the iOS module in a script below.
+      unity: 2022.3.62f2
       groups:
         - unity
         - apple
@@ -52,6 +54,17 @@ workflows:
             # Prove the licence is accepted before the long build starts
             $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -createProject /tmp/licence-check
           fi
+
+      - name: Install the project's Unity version with iOS Build Support
+        script: |
+          UNITY_VERSION=$(sed -n '1p' ProjectSettings/ProjectVersion.txt | cut -c 18-)
+          UNITY_VERSION_CHANGESET=$(sed -n '2p' ProjectSettings/ProjectVersion.txt | cut -d "(" -f2 | cut -d ")" -f1 | xargs)
+          echo "Installing Unity $UNITY_VERSION ($UNITY_VERSION_CHANGESET)"
+          HUB="/Applications/Unity Hub.app/Contents/MacOS/Unity Hub"
+          yes n | "$HUB" -- --headless install --version "$UNITY_VERSION" --changeset "$UNITY_VERSION_CHANGESET" -a arm64
+          yes n | "$HUB" -- --headless install-modules --version "$UNITY_VERSION" -m ios -a arm64
+          echo "UNITY_HOME=/Applications/Unity/Hub/Editor/$UNITY_VERSION/Unity.app" >> $CM_ENV
+          ls "/Applications/Unity/Hub/Editor/$UNITY_VERSION/PlaybackEngines" || true
 
       - name: Export the Xcode project from Unity
         script: |
