@@ -51,8 +51,7 @@ workflows:
             if [ -z "${UNITY_LICENSE:-}" ]; then echo "Set UNITY_LICENSE (Personal) or UNITY_SERIAL (Plus/Pro) in the unity group"; exit 1; fi
             sudo mkdir -p "/Library/Application Support/Unity"
             printf '%s' "$UNITY_LICENSE" | sudo tee "/Library/Application Support/Unity/Unity_lic.ulf" > /dev/null
-            # Prove the licence is accepted before the long build starts
-            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -createProject /tmp/licence-check
+            # No check here: the preinstalled 2022 editor rejects this Unity 6 licence; the Unity 6 export step validates it.
           fi
 
       - name: Install the project's Unity version with iOS Build Support
