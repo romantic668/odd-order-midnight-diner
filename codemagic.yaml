@@ -3,7 +3,9 @@
 # STATUS: written from Codemagic's documented Unity + iOS workflow, NOT run yet. Expect to adjust it on the first build.
 # No secrets are in this file. Everything private lives in Codemagic (Team settings > Integrations / Environment variables):
 #   * App Store Connect API key  -> Integrations > "App Store Connect"; put its name in `integrations` below
-#   * group "unity"              -> UNITY_SERIAL, UNITY_EMAIL, UNITY_PASSWORD  (a Unity Pro/Plus seat; see README, iOS section)
+#   * group "unity"              -> Unity Personal: UNITY_LICENSE (contents of the .ulf file)
+#                                   Unity Plus/Pro:  UNITY_SERIAL, UNITY_EMAIL, UNITY_PASSWORD
+#                                   (all marked Secret; never commit them)
 #   * group "apple"              -> APPLE_TEAM_ID  (your 10-character Apple team ID)
 # See Store/AppStore/README.md for the full step-by-step.
 
@@ -37,8 +39,18 @@ workflows:
     scripts:
       - name: Activate Unity license
         script: |
-          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - \
-            -serial ${UNITY_SERIAL?} -username ${UNITY_EMAIL?} -password ${UNITY_PASSWORD?}
+          if [ -n "${UNITY_SERIAL:-}" ]; then
+            # Unity Plus / Pro seat
+            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - \
+              -serial "$UNITY_SERIAL" -username "${UNITY_EMAIL?}" -password "${UNITY_PASSWORD?}"
+          else
+            # Unity Personal: use the .ulf licence file made in Unity Hub (see Store/AppStore/README.md)
+            if [ -z "${UNITY_LICENSE:-}" ]; then echo "Set UNITY_LICENSE (Personal) or UNITY_SERIAL (Plus/Pro) in the unity group"; exit 1; fi
+            sudo mkdir -p "/Library/Application Support/Unity"
+            printf '%s' "$UNITY_LICENSE" | sudo tee "/Library/Application Support/Unity/Unity_lic.ulf" > /dev/null
+            # Prove the licence is accepted before the long build starts
+            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -nographics -logFile - -createProject /tmp/licence-check
+          fi
 
       - name: Export the Xcode project from Unity
         script: |
@@ -69,7 +81,9 @@ workflows:
       scripts:
         - name: Return the Unity license
           script: |
-            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -returnlicense -username ${UNITY_EMAIL} -password ${UNITY_PASSWORD}
+            if [ -n "${UNITY_SERIAL:-}" ]; then
+              $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -returnlicense -username "${UNITY_EMAIL}" -password "${UNITY_PASSWORD}"
+            fi
       app_store_connect:
         auth: integration
         submit_to_testflight: true   # TestFlight only. Submitting for App Review stays a manual click in App Store Connect.
