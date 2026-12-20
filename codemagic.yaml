@@ -63,7 +63,13 @@ workflows:
           yes n | "$HUB" -- --headless install --version "$UNITY_VERSION" --changeset "$UNITY_VERSION_CHANGESET" -a arm64
           yes n | "$HUB" -- --headless install-modules --version "$UNITY_VERSION" -m ios -a arm64
           echo "UNITY_HOME=/Applications/Unity/Hub/Editor/$UNITY_VERSION/Unity.app" >> $CM_ENV
-          ls "/Applications/Unity/Hub/Editor/$UNITY_VERSION/PlaybackEngines" || true
+          ED="/Applications/Unity/Hub/Editor/$UNITY_VERSION"
+          echo "--- $ED"; ls -la "$ED" || true
+          echo "--- PlaybackEngines (hub level)"; ls -la "$ED/PlaybackEngines" || true
+          echo "--- iOSSupport"; ls -la "$ED/PlaybackEngines/iOSSupport" | head -40 || true
+          echo "--- PlaybackEngines (inside app)"; ls -la "$ED/Unity.app/Contents/PlaybackEngines" || true
+          echo "--- modules.json (ios)"; grep -B2 -A12 '"id": "ios"' "$ED/modules.json" | head -40 || true
+          find "$ED" -name "UnityEditor.iOS.Extensions.dll" 2>/dev/null | head
 
       - name: Export the Xcode project from Unity
         script: |
