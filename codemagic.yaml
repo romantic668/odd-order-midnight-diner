@@ -3,7 +3,7 @@
 # STATUS: written from Codemagic's documented Unity + iOS workflow, NOT run yet. Expect to adjust it on the first build.
 # No secrets are in this file. Everything private lives in Codemagic (Team settings > Integrations / Environment variables):
 #   * App Store Connect API key  -> Integrations > "App Store Connect"; put its name in `integrations` below
-#   * group "unity"              -> UNITY_SERIAL, UNITY_USERNAME, UNITY_PASSWORD  (a Unity Pro/Plus seat; see README, iOS section)
+#   * group "unity"              -> UNITY_SERIAL, UNITY_EMAIL, UNITY_PASSWORD  (a Unity Pro/Plus seat; see README, iOS section)
 #   * group "apple"              -> APPLE_TEAM_ID  (your 10-character Apple team ID)
 # See Store/AppStore/README.md for the full step-by-step.
 
@@ -17,6 +17,7 @@ workflows:
       app_store_connect: odd-order-asc-key      # <- the name you give the API key in Codemagic
 
     environment:
+      unity: 6000.2.6f2   # must match ProjectSettings/ProjectVersion.txt; sets $UNITY_HOME
       groups:
         - unity
         - apple
@@ -36,12 +37,13 @@ workflows:
     scripts:
       - name: Activate Unity license
         script: |
-          $UNITY_BIN -batchmode -quit -logFile -serial ${UNITY_SERIAL?} -username ${UNITY_USERNAME?} -password ${UNITY_PASSWORD?}
+          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - \
+            -serial ${UNITY_SERIAL?} -username ${UNITY_EMAIL?} -password ${UNITY_PASSWORD?}
 
       - name: Export the Xcode project from Unity
         script: |
           # Codemagic provides BUILD_NUMBER (it counts up on every build); CiBuild.cs writes it into the Xcode project.
-          $UNITY_BIN -batchmode -quit -logFile -projectPath . -buildTarget iOS \
+          $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -nographics -logFile - -projectPath . -buildTarget iOS \
             -executeMethod OddOrder.EditorTools.CiBuild.BuildIos
 
       - name: Install CocoaPods dependencies
@@ -59,16 +61,15 @@ workflows:
             --workspace "$IOS_EXPORT_PATH/Unity-iPhone.xcworkspace" \
             --scheme "$XCODE_SCHEME"
 
-      - name: Return the Unity license
-        script: |
-          $UNITY_BIN -batchmode -quit -returnlicense -logFile
-        ignore_failure: true
-
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
 
     publishing:
+      scripts:
+        - name: Return the Unity license
+          script: |
+            $UNITY_HOME/Contents/MacOS/Unity -batchmode -quit -logFile - -returnlicense -username ${UNITY_EMAIL} -password ${UNITY_PASSWORD}
       app_store_connect:
         auth: integration
         submit_to_testflight: true   # TestFlight only. Submitting for App Review stays a manual click in App Store Connect.
