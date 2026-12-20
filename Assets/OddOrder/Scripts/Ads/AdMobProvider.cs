@@ -171,7 +171,14 @@ namespace OddOrder
             loadStarted = Time.unscaledTime;
             DestroyAd();
 
-            RewardedAd.Load(adUnitId, new AdRequest(), (ad, error) =>
+            var request = new AdRequest();
+#if UNITY_IOS
+            // iOS: the App Store privacy label says this app does not track, and it never shows Apple's ATT prompt,
+            // so only non-personalised ads are requested.
+            request.Extras["npa"] = "1";
+#endif
+
+            RewardedAd.Load(adUnitId, request, (ad, error) =>
             {
                 loading = false;
                 if (disposed)
