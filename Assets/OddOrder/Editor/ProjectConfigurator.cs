@@ -80,6 +80,13 @@ namespace OddOrder.EditorTools
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
         }
 
+        /// <summary>Applies the icon and writes it into ProjectSettings so build services that only check out the repository (Unity Build Automation) get it too.</summary>
+        public static void ApplyAppIconAndSave()
+        {
+            ApplyAppIcon();
+            AssetDatabase.SaveAssets();
+        }
+
         public static void AddSceneToBuild(string scenePath)
         {
             var scenes = EditorBuildSettings.scenes.Where(s => !string.IsNullOrEmpty(s.path) && File.Exists(s.path) && s.path != scenePath).ToList();
