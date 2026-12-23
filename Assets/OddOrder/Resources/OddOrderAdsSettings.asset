@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0da1cb94fbb23e4c8f931d6e9617071, type: 3}
   m_Name: OddOrderAdsSettings
   m_EditorClassIdentifier: OddOrder.Runtime::OddOrder.AdsSettings
-  mode: 1
+  mode: 2
   androidRewardedAdUnitId: 
-  iosRewardedAdUnitId: 
+  iosRewardedAdUnitId: ca-app-pub-3260654307000501/5415190075
   requestConsent: 1
   childDirected: 0
   underAgeOfConsent: 0
